@@ -50,13 +50,13 @@
     }).addTo(map);
 
      //Coordinate Finder
-     /*var marker = L.marker([39.909736, -89.121094], {
+     var marker = L.marker([39.909736, -89.121094], {
        draggable: true,
      }).addTo(map);
      marker.bindPopup('Location Finder').openPopup();
      marker.on('dragend', function (e) {
        marker.getPopup().setContent(marker.getLatLng().toString()).openOn(map);
-    });*/
+    });
 
     map.createPane('districtLabels');
     map.getPane('districtLabels').style.zIndex = 550; // entre overlayPane (400) et markerPane (600)
@@ -249,6 +249,18 @@
       icon: customPolice,
     }
 
+        var pompier = {
+      iconUrl: "./scripts/images/pompier.png",
+      iconSize: [25, 35],
+      iconAnchor: [12, 35],
+      popupAnchor: [0, -40],
+      tooltipAnchor: Point = [15, -20]
+    }
+    var customPompier = L.icon(pompier);
+    var markerPompier = {
+      icon: customPompier,
+    }
+
     var shop = {
       iconUrl: "./scripts/images/shop.png",
       iconSize: [25, 35],
@@ -348,12 +360,14 @@
     aileen.bindTooltip("Chez Aileen");
     var coloc = L.marker([28.72913, -32.915039], markerMaison).bindPopup('<b>Mr Lachlann McCruikshank & Mr Miles McCruikshank</b><br/>Flat A (1st Floor)<br/>———————————<br/><b>Mr Caerwyn Bevans, Miss Nahema Grant & Miss Teodora von Meissen</b><br/>Flat B (2nd Floor)<br/><br/>19 Emms Road<br/>Lanvorick LNV 4RK');
     coloc.bindTooltip("Chez les McCruikshank, Teddy, Nahema & Caerwyn");
-    var evelyn = L.marker([14.4134, -25.532227], markerMaison).bindPopup('<b>Miss Evelyn O\'Brien</b><br/>14, Penrose Lane<br/>Lanvorick LNV 4RK');
-    evelyn.bindTooltip("Chez Evelyn");
+    var archie = L.marker([-13.432367, -7.514648], markerMaison).bindPopup('<b>Mr Archie Pascoe</b><br/><i>Chez Mrs Susan Curnow</i></br>22 Wesley Street<br/>Lanvorick LNV 4RK');
+    archie.bindTooltip("Chez Archie");
     var fergal = L.marker([-14.32826, -3.55957], markerMaison).bindPopup('<b>Mr. Fergal Armitage</b><br/>03 Oaks End<br/>Lanvorick LNV 4RK');
     aileen.bindTooltip("Chez Aileen");
-    var liam = L.marker([-19.993998, -54.074707], markerMaison).bindPopup('<b>Mr Liam Dubhspòg</b><br/><i>"Les Neuf Vies", bar à chats</i><br/>31 Gallows Road<br/>Lanvorick LNV 4RK');
-    liam.bindTooltip("Chez Liam");
+    var joshua = L.marker([-30.600094, -43.461914], markerMaison).bindPopup('<b>Mr Joshua Griffin</b><br/>11 Brentwood Road<br/>Flat 44 (4th floor)</br>Lanvorick LNV 4RK');
+    joshua.bindTooltip("Chez Joshua");
+    var kiian = L.marker([-30.183122, -19.907227], markerMaison).bindPopup('<b>Mr Kiian Evans</b><br/>08 Gloucester Street</br>Lanvorick LNV 4RK');
+    kiian.bindTooltip("Chez Kiian");
     var noe = L.marker([-8.407168, -113.291016], markerMaison).bindPopup('<b>Mr Noe Elling</b><br/>16 Parson\'s Row<br/>Lanvorick LNV 4RK');
     noe.bindTooltip("Chez Noe");
 
@@ -369,6 +383,7 @@
 
     //MARQUEURS BÂTIMENTS
     var avion = L.marker([55.429013, -11.865234], markerAeroport).bindPopup('<center><b>Aérodrome Princess Margaret</b><br/>Aérodrome de Lanvorick destiné au fret.<br>Construit pendant la Seconde Guerre Mondiale.</center>');
+    var caserne = L.marker([-32.971804, -30.234375], markerPompier).bindPopup('<center><b>Caserne de pompiers</b><br/>Principal édifice des services de secours<br>de Lanvorick</center>');
     var chateau = L.marker([14.626109, 5.20752], markerCastle).bindPopup('<center><b>Lanvorick Castle</b><br/>Ancien château visitable</br>datant du XIIème siècle</center>');
     var cimetiere = L.marker([4.039618, 21.269531], markerEglise).bindPopup('<center><b>Cimetière de Lanvorick</b><br/>Principal et plus vieux cimetière de<br>Lanvorick, rattaché à l\'église St Michael</center>');
     var ccommercial = L.marker([-41.310824, -22.324219], markerShop).bindPopup('<center><b>Brenn Shopping Center</b><br/>Nouvel et imposant espace de shopping.<br/>Inauguré en 2016</center>');
@@ -390,7 +405,6 @@
 
 
     //MARQUEURS RESTOS & BARS
-    var neufvies = L.marker([-20.220966, -53.547363], markerCafe).bindPopup('<center><b>Les Neuf Vies</b></br><i>Tenu par Liam Dubhspòg</i><br/>Bar à chats, sans vente d\'alcool<br><a href ="https://whatlurksoutside.forumactif.com/t143-le-bar-des-neufs-vies-description-de-lieu#3652">Description du lieu →</a></center>');
     var drownedgirl = L.marker([46.739861, 14.216309], markerBar).bindPopup('<center><b>The Drowned Girl</b></br>Bar à mauvaise réputation</center>');
     var greenmermaid = L.marker([-23.281719, -46.538086], markerBar).bindPopup('<center><b>The Green Mermaid</b></br>Bar queer</center>');
     var piskielantern = L.marker([-38.548165, -6.459961], markerBar).bindPopup('<center><b>The Piskie Lantern</b><br/>Pub en bordure de ville<br>avec scène de concert</center>');
@@ -412,10 +426,10 @@
     var sybille = L.marker([-28.536275, -63.984375], markerParc).bindPopup('<center><b>St Sybille Park</b><br/>Principal parc du quartier<br>de Rivergate</center>');
 
     //Marker Groups
-    var g_houses = L.layerGroup([aileen, coloc, evelyn, fergal, liam, noe]);
+    var g_houses = L.layerGroup([aileen, coloc, archie, fergal, joshua, kiian, noe]);
     var g_poi = L.layerGroup([mine, tourbiere, abbaye, cercle, coven, skatepark, docks]);
-    var g_places = L.layerGroup([avion, theater, enedoch, uni, chateau, fondation, mairie, cuthbert, hopitalU, station, commissariat, ccommercial, cimetiere, indus, patinoire, tribunal, stadium, morcant, michael]);
-    var g_resto = L.layerGroup([vault, palazzo, drownedgirl, eldergrove, cornishorchard, neufvies, brannocarms, saltcellar, piskielantern, millesept, tablelandes, greenmermaid]);
+    var g_places = L.layerGroup([avion, theater, enedoch, uni, chateau, fondation, mairie, cuthbert, hopitalU, station, caserne, commissariat, ccommercial, cimetiere, indus, patinoire, tribunal, stadium, morcant, michael]);
+    var g_resto = L.layerGroup([vault, palazzo, drownedgirl, eldergrove, cornishorchard, brannocarms, saltcellar, piskielantern, millesept, tablelandes, greenmermaid]);
     var g_parc = L.layerGroup([enedochpark, sybille, castlercorner, kingsrow, drift]);
     var g_districts = L.layerGroup([brannocward, brackenyard, rivergate, penrose, penbrannoc]);
 
